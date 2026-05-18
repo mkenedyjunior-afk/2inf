@@ -1,13 +1,7 @@
 # 2inf
 
 #Equipe 1
-##Nome do Integrante 1
-##Nome do Integrante 2
-##Nome do Integrante 3
-##Nome do Integrante 4
-
-#Equipe 2
-##Nome do Integrante 1
-##Nome do Integrante 2
-##Nome do Integrante 3
-##Nome do Integrante 4
+##Kenedy Jr 24
+##Juan Gomes 23
+##Emanuel Leite 21
+##Guilherme Macedo 14
