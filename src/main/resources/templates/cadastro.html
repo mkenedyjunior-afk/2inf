@@ -2,25 +2,163 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>HOME</title>
+    <title>Cadastro de Professor</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            margin: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        form {
+            background: white;
+            padding: 15px;
+            max-width: 400px;
+            margin: auto;
+            border-radius: 8px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .btn-save {
+            background: green;
+            color: white;
+            border: none;
+            padding: 10px;
+            width: 100%;
+        }
+
+        .btn-delete {
+            background: red;
+            color: white;
+            border: none;
+            padding: 5px;
+        }
+
+        .btn-clear {
+            background: darkred;
+            color: white;
+            border: none;
+            padding: 10px;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            background: white;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background: #333;
+            color: white;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+    </style>
+
 </head>
 <body>
-<h1>Cadastro de Aluno</h1>
-<table border="1">
 
-    <tr>
-        <th>Número</th>
-        <th>Nome</th>
-        <th>Sexo</th>
-    </tr>
+<div class="container">
 
-    <tr th:each="aluno : ${listaAlunos}">
-        <td th:text="${aluno.numero}"></td>
-        <td th:text="${aluno.nome}"></td>
-        <td th:text="${aluno.sexo}"></td>
-    </tr>
+    <h1>Cadastro de Professor</h1>
 
-</table>
+    <!-- FORM CADASTRO -->
+    <form th:action="@{/professor/salvar}"
+          th:object="${professor}"
+          method="post">
+
+        <label>Matrícula</label>
+        <input type="text" th:field="*{matricula}">
+
+        <label>Nome</label>
+        <input type="text" th:field="*{nome}">
+
+        <label>Sexo</label>
+        <select th:field="*{sexo}">
+            <option value="M">Masculino</option>
+            <option value="F">Feminino</option>
+        </select>
+
+        <label>Email</label>
+        <input type="text" th:field="*{email}">
+
+        <label>Disciplina</label>
+        <input type="text" th:field="*{disciplina}">
+
+        <button type="submit" class="btn-save">Salvar</button>
+
+    </form>
+
+    <!-- BOTÃO LIMPAR TODOS -->
+    <form th:action="@{/professor/limpar}" method="post"
+          onsubmit="return confirm('Apagar TODOS os professores?');">
+
+        <button type="submit" class="btn-clear">
+            Limpar todos
+        </button>
+
+    </form>
+
+    <!-- TABELA -->
+    <table>
+        <tr>
+            <th>Matrícula</th>
+            <th>Nome</th>
+            <th>Sexo</th>
+            <th>Email</th>
+            <th>Disciplina</th>
+            <th>Ações</th>
+        </tr>
+
+        <tr th:each="professor : ${listaProfessores}">
+            <td th:text="${professor.matricula}"></td>
+            <td th:text="${professor.nome}"></td>
+            <td th:text="${professor.sexo}"></td>
+            <td th:text="${professor.email}"></td>
+            <td th:text="${professor.disciplina}"></td>
+
+            <!-- DELETE POR LINHA -->
+            <td>
+                <form th:action="@{/professor/deletar}" method="post">
+                    <input type="hidden" name="matricula"
+                           th:value="${professor.matricula}">
+
+                    <button type="submit" class="btn-delete">
+                        Delete
+                    </button>
+                </form>
+            </td>
+
+        </tr>
+
+    </table>
+
+</div>
+
 </body>
 </html>
