@@ -41,4 +41,19 @@ public class ProfessorController {
 
         return "redirect:/professor";
     }
+    @PostMapping("/professor/limpar")
+    public String limparProfessores() {
+
+        repository.limparTodos();
+
+        return "redirect:/professor";
+    }
+    @PostMapping("/professor/deletar")
+    public String deletarProfessor(@RequestParam String matricula) {
+
+        repository.removerPorMatricula(matricula);
+
+        return "redirect:/professor";
+    }
+
 }

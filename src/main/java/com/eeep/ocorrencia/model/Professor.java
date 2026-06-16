@@ -2,33 +2,20 @@ package com.eeep.ocorrencia.model;
 
 public class Professor {
 
-    private Integer matricula;
+    private String matricula;
     private String nome;
-    private String disciplina;
+    private String sexo;
     private String email;
-    private char sexo;
+    private String disciplina;
 
     public Professor() {
     }
 
-    public Professor(Integer matricula,
-                     String nome,
-                     String disciplina,
-                     String email,
-                     char sexo) {
-
-        this.matricula = matricula;
-        this.nome = nome;
-        this.disciplina = disciplina;
-        this.email = email;
-        this.sexo = sexo;
-    }
-
-    public Integer getMatricula() {
+    public String getMatricula() {
         return matricula;
     }
 
-    public void setMatricula(Integer matricula) {
+    public void setMatricula(String matricula) {
         this.matricula = matricula;
     }
 
@@ -40,12 +27,12 @@ public class Professor {
         this.nome = nome;
     }
 
-    public String getDisciplina() {
-        return disciplina;
+    public String getSexo() {
+        return sexo;
     }
 
-    public void setDisciplina(String disciplina) {
-        this.disciplina = disciplina;
+    public void setSexo(String sexo) {
+        this.sexo = sexo;
     }
 
     public String getEmail() {
@@ -56,11 +43,11 @@ public class Professor {
         this.email = email;
     }
 
-    public char getSexo() {
-        return sexo;
+    public String getDisciplina() {
+        return disciplina;
     }
 
-    public void setSexo(char sexo) {
-        this.sexo = sexo;
+    public void setDisciplina(String disciplina) {
+        this.disciplina = disciplina;
     }
 }
